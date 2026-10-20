@@ -119,8 +119,7 @@ export default function DynamicRoute({ pageData }) {
           <h2 className={utilStyles.headingLg}>다른 예제 페이지 보기</h2>
           <div style={{ display: 'grid', gap: '1rem', marginTop: '1rem' }}>
             {examples.map((example) => (
-              <Link key={example.slug} href={`/learn/dynamic-routes/${example.slug}`}>
-                <a style={{
+              <Link key={example.slug} href={`/learn/dynamic-routes/${example.slug}`} style={{
                   display: 'block',
                   padding: '1rem',
                   backgroundColor: pageData.slug === example.slug ? '#e6f7ff' : '#f9f9f9',
@@ -135,7 +134,6 @@ export default function DynamicRoute({ pageData }) {
                   <code style={{ fontSize: '0.875rem', color: '#666' }}>
                     /learn/dynamic-routes/{example.slug}
                   </code>
-                </a>
               </Link>
             ))}
           </div>

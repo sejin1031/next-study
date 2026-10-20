@@ -35,19 +35,30 @@ export default function Home({ allPostsData }) {
       }}>
         <h2 className={utilStyles.headingLg}>📚 Next.js 학습 자료</h2>
         <p>Next.js의 핵심 기능들을 실습하면서 배울 수 있는 예제 모음입니다.</p>
-        <Link href="/learn">
-          <a style={{
-            display: 'inline-block',
-            padding: '0.75rem 1.5rem',
-            backgroundColor: '#0070f3',
-            color: 'white',
-            borderRadius: '5px',
-            textDecoration: 'none',
-            fontWeight: 'bold',
-            marginTop: '1rem'
-          }}>
-            학습 시작하기 →
-          </a>
+        <Link href="/learn" style={{
+          display: 'inline-block',
+          padding: '0.75rem 1.5rem',
+          backgroundColor: '#0070f3',
+          color: 'white',
+          borderRadius: '5px',
+          textDecoration: 'none',
+          fontWeight: 'bold',
+          marginTop: '1rem',
+          marginRight: '0.5rem'
+        }}>
+          기초 학습 →
+        </Link>
+        <Link href="/practice" style={{
+          display: 'inline-block',
+          padding: '0.75rem 1.5rem',
+          backgroundColor: '#111',
+          color: 'white',
+          borderRadius: '5px',
+          textDecoration: 'none',
+          fontWeight: 'bold',
+          marginTop: '1rem'
+        }}>
+          실무 패턴 →
         </Link>
       </section>
       <section className={`${utilStyles.headingMd} ${utilStyles.padding1px}`}>

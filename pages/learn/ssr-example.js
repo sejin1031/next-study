@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '../../components/layout';
@@ -26,7 +27,8 @@ export async function getServerSideProps(context) {
 }
 
 export default function SsrExample({ serverData }) {
-  const clientTime = new Date().toISOString();
+  const [clientTime, setClientTime] = useState('');
+  useEffect(() => setClientTime(new Date().toISOString()), []);
 
   return (
     <Layout>

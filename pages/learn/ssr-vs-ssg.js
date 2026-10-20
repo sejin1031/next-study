@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '../../components/layout';
@@ -26,8 +27,9 @@ export async function getStaticProps() {
 }
 
 export default function SsrVsSsg({ staticData }) {
-  // 클라이언트에서 현재 시간 표시
-  const now = new Date().toISOString();
+  // 렌더링 중에 new Date()를 쓰면 서버/클라이언트 값이 달라 hydration 에러가 나므로 마운트 후에 설정한다.
+  const [now, setNow] = useState('');
+  useEffect(() => setNow(new Date().toISOString()), []);
 
   return (
     <Layout>
@@ -112,8 +114,7 @@ export default function SsrVsSsg({ staticData }) {
           }}>
             <h3>SSR 예제 보기</h3>
             <p>SSR을 사용하는 페이지는 매 요청마다 서버에서 렌더링됩니다.</p>
-            <Link href="/learn/ssr-example">
-              <a style={{
+            <Link href="/learn/ssr-example" style={{
                 display: 'inline-block',
                 padding: '0.5rem 1rem',
                 backgroundColor: '#faad14',
@@ -123,7 +124,6 @@ export default function SsrVsSsg({ staticData }) {
                 marginTop: '0.5rem'
               }}>
                 SSR 예제 페이지로 이동 →
-              </a>
             </Link>
           </div>
 
@@ -183,8 +183,7 @@ export default function SsrVsSsg({ staticData }) {
             <li>사용자 인터랙션이 많은 페이지</li>
           </ul>
 
-          <Link href="/learn/client-fetching">
-            <a style={{
+          <Link href="/learn/client-fetching" style={{
               display: 'inline-block',
               padding: '0.5rem 1rem',
               backgroundColor: '#52c41a',
@@ -194,7 +193,6 @@ export default function SsrVsSsg({ staticData }) {
               marginTop: '0.5rem'
             }}>
               CSR 예제 페이지로 이동 →
-            </a>
           </Link>
         </section>
 
